@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up | Pawfect Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f0e8;
+      background-image: url('https://media.istockphoto.com/id/1156659073/vector/background-with-dog-paw-print-and-bone.jpg?s=612x612&w=0&k=20&c=4OB5tKNjkXLdXWniZEguHZ4PKM-xg5ub9oameQsR44Q=');
+      background-repeat: repeat;
+      background-size: 200px;
+      background-attachment: fixed;
+      background-blend-mode: soft-light;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .signup-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      animation: slideUp 1.5s ease;
+    }
+
+    h1 { color: #5d4037; margin-bottom: 20px; }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid #8d6e63;
+      border-radius: 25px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #5d4037;
+      box-shadow: 0 0 5px #8d6e63;
+    }
+
+    .button {
+      display: inline-block;
+      width: 95%;
+      padding: 12px;
+      background-color: #8d6e63;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background-color: #5d4037;
+      transform: scale(1.05);
+    }
+
+    p { margin-top: 15px; color: #4e342e; font-size: 14px; }
+
+    a { color: #6d4c41; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes slideUp {
+      from {transform: translateY(30px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h1>🐶 Create an Account</h1>
+    <form id="signupForm">
+      <input type="text" id="name" placeholder="Full Name" required><br>
+      <input type="email" id="email" placeholder="Email" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+      <input type="password" id="confirm" placeholder="Confirm Password" required><br>
+      <button type="submit" class="button">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+    <p><a href="index.html">⬅ Back to Home</a></p>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      if (password !== confirm) {
+        alert("Passwords don't match! 🐾");
+        return;
+      }
+
+
+      localStorage.setItem('pawfectUser', JSON.stringify({ name, email, password }));
+      alert("Account created successfully! Redirecting to login 🐶");
+
+
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
